@@ -1,0 +1,24 @@
+body {
+    background: #f5f7fb;
+}
+
+.navbar-brand {
+    letter-spacing: 0.02em;
+}
+
+.stat-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.action-stack {
+    min-width: 260px;
+}
+
+textarea[readonly] {
+    background: #fbfcff;
+}

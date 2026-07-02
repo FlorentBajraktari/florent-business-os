@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Offer Email | Florent Business OS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h2 mb-1">Offer Email Template</h1>
+                <p class="text-muted mb-0">Ready-to-copy text for sending the offer to {{ offer.client.company_name }}.</p>
+            </div>
+            <a class="btn btn-outline-secondary" href="{{ url_for('list_offers') }}">Back</a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="mb-3">
+                    <strong>Offer:</strong> {{ offer.service_name }}<br>
+                    <strong>Total:</strong> CHF {{ '%.2f'|format(offer.total) }}
+                </div>
+                <textarea class="form-control" rows="14" readonly>{{ email_text }}</textarea>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

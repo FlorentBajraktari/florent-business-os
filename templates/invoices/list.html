@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Invoices | Florent Business OS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">Invoices</h1>
+        <p class="text-muted mb-0">Track invoices generated from accepted offers.</p>
+    </div>
+    <a class="btn btn-outline-primary" href="{{ url_for('list_offers') }}">Back to Offers</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Invoice #</th>
+                        <th>Client</th>
+                        <th>Service</th>
+                        <th>Issued</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for invoice in invoices %}
+                    <tr>
+                        <td>{{ invoice.invoice_number }}</td>
+                        <td>{{ invoice.client.company_name }}</td>
+                        <td>{{ invoice.service_name }}</td>
+                        <td>{{ invoice.issued_at.strftime('%Y-%m-%d') }}</td>
+                        <td><span class="badge text-bg-success">{{ invoice.status }}</span></td>
+                        <td>CHF {{ '%.2f'|format(invoice.total) }}</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('view_invoice', invoice_id=invoice.id) }}">View</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="text-center text-muted py-4">No invoices available.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

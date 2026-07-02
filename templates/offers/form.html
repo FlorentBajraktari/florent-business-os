@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ 'Edit Offer' if offer else 'New Offer' }} | Florent Business OS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h2 mb-1">{{ 'Edit Offer' if offer else 'New Offer' }}</h1>
+                <p class="text-muted mb-0">Prepare a client offer with Swiss VAT included.</p>
+            </div>
+            <a class="btn btn-outline-secondary" href="{{ url_for('list_offers') }}">Back</a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="post" class="row g-3">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="col-md-6">
+                        <label class="form-label" for="client_id">Client</label>
+                        <select class="form-select" id="client_id" name="client_id" required>
+                            <option value="">Select a client</option>
+                            {% for client_item in clients %}
+                            <option value="{{ client_item.id }}" {% if offer and offer.client_id == client_item.id %}selected{% endif %}>{{ client_item.company_name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="status">Status</label>
+                        <select class="form-select" id="status" name="status">
+                            {% set current_status = offer.status if offer else 'draft' %}
+                            {% for status in ['draft', 'sent', 'accepted', 'invoiced'] %}
+                            <option value="{{ status }}" {% if current_status == status %}selected{% endif %}>{{ status|capitalize }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="service_name">Service Name</label>
+                        <input class="form-control" id="service_name" name="service_name" value="{{ offer.service_name if offer else '' }}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="price">Price (CHF)</label>
+                        <input class="form-control" id="price" name="price" type="number" step="0.01" min="0" value="{{ offer.price if offer else '' }}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="vat_rate">VAT (%)</label>
+                        <input class="form-control" id="vat_rate" name="vat_rate" type="number" step="0.01" min="0" value="{{ offer.vat_rate if offer else default_vat }}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Estimated Total</label>
+                        <div class="form-control bg-light">Calculated automatically after saving</div>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                        <button class="btn btn-primary" type="submit">Save Offer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

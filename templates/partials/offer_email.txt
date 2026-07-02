@@ -1,0 +1,16 @@
+Subject: Your Offer from Florent Business OS
+
+Hello {{ offer.client.contact_name }},
+
+Thank you for your interest. Please find below the summary of your offer.
+
+Company: {{ offer.client.company_name }}
+Service: {{ offer.service_name }}
+Net price: CHF {{ '%.2f'|format(offer.price) }}
+VAT: {{ '%.2f'|format(offer.vat_rate) }}%
+Total: CHF {{ '%.2f'|format(offer.total) }}
+
+If you would like to proceed, just reply to this email and we will prepare the invoice.
+
+Best regards,
+Florent Business OS

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Offers | Florent Business OS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h1 class="h2 mb-1">Offers</h1>
+        <p class="text-muted mb-0">Create quotations and convert them into invoices.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('create_offer') }}">Create Offer</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>VAT</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for offer in offers %}
+                    <tr>
+                        <td>{{ offer.client_name }}</td>
+                        <td>{{ offer.service_name }}</td>
+                        <td>CHF {{ '%.2f'|format(offer.price) }}</td>
+                        <td>{{ '%.2f'|format(offer.vat_rate) }}%</td>
+                        <td>CHF {{ '%.2f'|format(offer.total) }}</td>
+                        <td><span class="badge text-bg-light">{{ offer.status }}</span></td>
+                        <td class="text-end action-stack">
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_offer', offer_id=offer.id) }}">Edit</a>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('email_template', offer_id=offer.id) }}">Email</a>
+                            {% if not offer.has_invoice %}
+                            <form class="d-inline" method="post" action="{{ url_for('convert_offer_to_invoice', offer_id=offer.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-success" type="submit">Convert</button>
+                            </form>
+                            {% endif %}
+                            <form class="d-inline" method="post" action="{{ url_for('delete_offer', offer_id=offer.id) }}" onsubmit="return confirm('Delete this offer?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="text-center text-muted py-4">No offers available.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

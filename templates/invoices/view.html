@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Invoice {{ invoice.invoice_number }} | Florent Business OS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="h2 mb-1">Invoice {{ invoice.invoice_number }}</h1>
+                <p class="text-muted mb-0">Simple invoice view generated from an offer.</p>
+            </div>
+            <a class="btn btn-outline-secondary" href="{{ url_for('list_invoices') }}">Back</a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <h2 class="h6 text-uppercase text-muted">Client</h2>
+                        <div class="fw-semibold">{{ invoice.client.company_name }}</div>
+                        <div>{{ invoice.client.contact_name }}</div>
+                        <div>{{ invoice.client.email }}</div>
+                        <div>{{ invoice.client.address }}</div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <h2 class="h6 text-uppercase text-muted">Invoice Details</h2>
+                        <div><strong>Status:</strong> {{ invoice.status }}</div>
+                        <div><strong>Issued:</strong> {{ invoice.issued_at.strftime('%Y-%m-%d') }}</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Net Price</th>
+                                <th>VAT</th>
+                                <th class="text-end">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{ invoice.service_name }}</td>
+                                <td>CHF {{ '%.2f'|format(invoice.price) }}</td>
+                                <td>{{ '%.2f'|format(invoice.vat_rate) }}%</td>
+                                <td class="text-end fw-semibold">CHF {{ '%.2f'|format(invoice.total) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
