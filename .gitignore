@@ -1,0 +1,35 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, coverage, and type-check caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Flask and local runtime artifacts
+instance/
+
+# Local databases
+*.db
+*.sqlite3
+
+# Environment files
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# Alembic caches
+migrations/__pycache__/
+migrations/versions/__pycache__/
